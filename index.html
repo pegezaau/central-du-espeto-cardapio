@@ -37,6 +37,7 @@ Ambiente familiar · som ambiente · muita cerveja gelada</div></header>
 <section id="cart"><h2>Seu pedido</h2><div id="cartitems"></div>
 <p style="margin:10px 0"><strong>Total: <span id="total">R$ 0,00</span></strong></p>
 <label>Nome</label><input id="nome" placeholder="Seu nome">
+<label>Endereço de entrega</label><input id="endereco" placeholder="Rua, número, bairro e referência">
 <label>Forma de pagamento</label>
 <div class="pay"><button data-pay="Pix">Pix</button><button data-pay="Cartão">Cartão</button><button data-pay="Dinheiro">Dinheiro</button></div>
 <div id="trocoBox" style="display:none"><label>Troco para quanto?</label><input id="troco" placeholder="Ex.: R$ 50,00"></div>
@@ -58,12 +59,14 @@ document.getElementById("cartitems").innerHTML=h||"<p>Nenhum item ainda. Toque e
 document.getElementById("total").textContent=fmt(t);document.getElementById("barTotal").textContent=fmt(t);}
 document.getElementById("send").onclick=()=>{const items=Object.entries(cart);
 if(!items.length){alert("Adicione um item primeiro.");return;}
+if(!document.getElementById("endereco").value.trim()){alert("Preencha o endereço de entrega.");document.getElementById("endereco").focus();return;}
 let t=0,msg="Olá, Central du Espeto! Quero fazer um pedido:\n\n";
 for(const[n,i]of items){t+=i.q*i.p;msg+=`• ${i.q}x ${n} - ${i.p?fmt(i.q*i.p):"preço a confirmar"}\n`;}
 msg+=`\nTotal: ${fmt(t)}`;
 if(pagamento){msg+=`\nPagamento: ${pagamento}`;const tr=document.getElementById("troco").value.trim();
 if(pagamento==="Dinheiro"&&tr)msg+=` (troco para ${tr})`;}
 const nome=document.getElementById("nome").value.trim();if(nome)msg+=`\nNome: ${nome}`;
+const endereco=document.getElementById("endereco").value.trim();if(endereco)msg+=`\nEndereço de entrega: ${endereco}`;
 const obs=document.getElementById("obs").value.trim();if(obs)msg+=`\nObservações: ${obs}`;
 window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");};
 render();
